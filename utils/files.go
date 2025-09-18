@@ -15,6 +15,10 @@ func TempFileName(prefix, suffix string) string {
 
 func BaseName(filePath string) string {
 	p := path.Base(filePath)
+	// Checks if filepath leads to a directory, solves edge case for hidden directories
+	if strings.HasSuffix(filePath, "/") {
+		return p
+	}
 	return strings.TrimSuffix(p, path.Ext(p))
 }
 
