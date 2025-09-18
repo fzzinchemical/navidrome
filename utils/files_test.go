@@ -1,6 +1,7 @@
 package utils_test
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -80,6 +81,17 @@ var _ = Describe("BaseName", func() {
 	It("handles hidden files with extension", func() {
 		result := utils.BaseName(".config.json")
 		Expect(result).To(Equal(".config"))
+	})
+
+	It("handles files in hidden directory", func() {
+		result := utils.BaseName("/path/to/.dir/song.mp3")
+		Expect(result).To(Equal("song"))
+	})
+
+	It("handles hidden directory", func() {
+		result := utils.BaseName("/path/to/.dir/")
+		fmt.Println(result)
+		Expect(result).To(Equal(".dir"))
 	})
 
 	It("handles empty string", func() {
