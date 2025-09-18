@@ -1,7 +1,6 @@
 package utils_test
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -90,7 +89,6 @@ var _ = Describe("BaseName", func() {
 
 	It("handles hidden directory", func() {
 		result := utils.BaseName("/path/to/.dir/")
-		fmt.Println(result)
 		Expect(result).To(Equal(".dir"))
 	})
 
